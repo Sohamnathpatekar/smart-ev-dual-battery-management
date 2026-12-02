@@ -21,6 +21,6 @@
 
 ![MOSFET](mosfet-irf540n.png)
 
-![Flexible Solar Panel](flexible-solar-panel.png)
+![Flexible Solar Panel](Flexible-solar-panel.webp)
 
 
