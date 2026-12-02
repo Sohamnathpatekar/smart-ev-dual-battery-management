@@ -1,0 +1,37 @@
+// Smart Battery Switching Circuit with Flexible Solar Integration
+// Switching Logic Firmware - Arduino UNO
+
+#include <EEPROM.h>
+
+// Pin Definitions
+const int BAT1_VOLT_PIN = A0; // Battery 1 voltage sense
+const int BAT2_VOLT_PIN = A1; // Battery 2 voltage sense
+const int MOSFET1_PIN =8 ; T// MOSFET for Battery 1
+const int MOSFET2_PIN =9; // MOSFET for Battery 2
+
+
+// Voltage Thresholds (in volts)
+float SWITCH_THRESHOLD = 11.8; // Switch to other battery if below
+float RECOVER_THRESHOLD = 12.6; // Switch back when recovered above
+float HYSTERESIS = 0.2; // Hysteresis margin
+unsigned long DEAD_TIME_US = 75; // Dead-time between MOSFET switching
+
+// System State
+enum ActiveBattery { BATTERY1, BATTERY2 };
+ActiveBattery activeBattery = BATTERY1;
+unsigned long lastSwitchTime = 0;
+
+void setup() {
+ Serial.begin(9600);
+ pinMode(MOSFET1_PIN, OUTPUT);
+ pinMode(MOSFET2_PIN, OUTPUT);
+
+ // Initialize: Enable Battery 1, Disable Battery 2
+ digitalWrite(MOSFET1_PIN, HIGH);
+ digitalWrite(MOSFET2_PIN, LOW);
+
+ Serial.println("\n --- Smart Battery Switching System --- ");
+ Serial.println("System Initialized - Battery 1 Active");
+ Serial.print1n("---------------------------\n");
+
+}
